@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>店铺算账工具</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE'
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        .calculation-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .dark .calculation-card {
+            background: linear-gradient(135deg, #4c1d95 0%, #581c87 100%);
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- 标题 -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">店铺算账工具</h1>
+            <p class="text-gray-600 dark:text-gray-400">便利店投资收益计算器</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- 输入区域 -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    基础信息
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">预估业绩（元）</label>
+                        <input type="number" id="expectedRevenue" value="500000" class="w-full text-base px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">营业面积（m²）</label>
+                        <input type="number" id="businessArea" value="160" class="w-full text-base px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">招牌面积（m²）</label>
+                        <input type="number" id="signArea" value="24" class="w-full text-base px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">门窗面积（m²）</label>
+                        <input type="number" id="windowArea" value="0" class="w-full text-base px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">年租金（元）</label>
+                        <input type="number" id="yearlyRent" value="240000" class="w-full text-base px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">转让费（元）</label>
+                        <input type="number" id="transferFee" value="0" class="w-full text-base px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">好处费（元）</label>
+                        <input type="number" id="benefitFee" value="10000" class="w-full text-base px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">打点费（元）</label>
+                        <input type="number" id="bribeFee" value="0" class="w-full text-base px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">改造费（元）</label>
+                        <input type="number" id="renovationFee" value="5000" class="w-full text-base px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 计算结果区域 -->
+            <div class="space-y-6">
+                <!-- 主要指标 -->
+                <div class="calculation-card rounded-xl shadow-lg p-6 text-white">
+                    <h2 class="text-2xl font-semibold mb-6 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 00-2-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4"></path>
+                        </svg>
+                        投资分析
+                    </h2>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <div class="text-sm opacity-90">预估业绩</div>
+                            <div class="text-xl font-bold" id="displayRevenue">50万元</div>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <div class="text-sm opacity-90">投资金额</div>
+                            <div class="text-xl font-bold" id="totalInvestment">-</div>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <div class="text-sm opacity-90">租售比</div>
+                            <div class="text-xl font-bold" id="rentSalesRatio">-</div>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <div class="text-sm opacity-90">月运营成本</div>
+                            <div class="text-xl font-bold" id="monthlyOperatingCost">-</div>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <div class="text-sm opacity-90">月毛利</div>
+                            <div class="text-xl font-bold" id="monthlyGrossProfit">-</div>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <div class="text-sm opacity-90">月净利</div>
+                            <div class="text-xl font-bold" id="monthlyNetProfit">-</div>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <div class="text-sm opacity-90">年净利</div>
+                            <div class="text-xl font-bold" id="yearlyNetProfit">-</div>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <div class="text-sm opacity-90">回本周期</div>
+                            <div class="text-xl font-bold" id="paybackPeriod">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-white bg-opacity-20 rounded-lg">
+                        <div class="text-sm opacity-90 mb-2">推荐指数</div>
+                        <div class="text-2xl font-bold" id="recommendation">-</div>
+                    </div>
+                </div>
+
+                <!-- 备注信息 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">备注信息</h3>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 space-y-2">
+                        <p>• 8万/人/月人效</p>
+                        <p>• 店员3500，店长多加两千</p>
+                        <p>• 139-160按150平建店成本算</p>
+                        <p>• 160-190按180平建店成本算</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 成本明细表 -->
+        <div class="mt-8 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+                <svg class="w-6 h-6 mr-2 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 9a2 2 0 00-2 2m0 0V5a2 2 0 012-2h14a2 2 0 012 2v4"></path>
+                </svg>
+                建店成本明细
+            </h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 dark:bg-gray-700">
+                            <th class="text-left py-3 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-600">项目名称</th>
+                            <th class="text-right py-3 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-600">单价</th>
+                            <th class="text-right py-3 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-600">数量</th>
+                            <th class="text-right py-3 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-600">总计</th>
+                            <th class="text-left py-3 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-600">备注</th>
+                        </tr>
+                    </thead>
+                    <tbody id="costBreakdown">
+                        <!-- 成本明细将通过JavaScript动态生成 -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-gray-50 dark:bg-gray-700 font-semibold">
+                            <td class="py-3 px-4 text-gray-900 dark:text-white border-t border-gray-200 dark:border-gray-600">总计</td>
+                            <td class="py-3 px-4 border-t border-gray-200 dark:border-gray-600"></td>
+                            <td class="py-3 px-4 border-t border-gray-200 dark:border-gray-600"></td>
+                            <td class="py-3 px-4 text-right text-gray-900 dark:text-white border-t border-gray-200 dark:border-gray-600" id="totalCostBreakdown">¥0</td>
+                            <td class="py-3 px-4 border-t border-gray-200 dark:border-gray-600"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 深色模式检测
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // 获取所有输入元素
+        const inputs = {
+            expectedRevenue: document.getElementById('expectedRevenue'),
+            businessArea: document.getElementById('businessArea'),
+            signArea: document.getElementById('signArea'),
+            windowArea: document.getElementById('windowArea'),
+            yearlyRent: document.getElementById('yearlyRent'),
+            transferFee: document.getElementById('transferFee'),
+            benefitFee: document.getElementById('benefitFee'),
+            bribeFee: document.getElementById('bribeFee'),
+            renovationFee: document.getElementById('renovationFee')
+        };
+
+        // 计算函数
+        function calculate() {
+            const values = {};
+            for (const [key, input] of Object.entries(inputs)) {
+                values[key] = parseFloat(input.value) || 0;
+            }
+
+            // 计算成本明细
+            const costItems = [
+                { name: '加盟费', unitPrice: 0, quantity: 0, note: '/' },
+                { name: '管理费', unitPrice: 0, quantity: 0, note: '' },
+                { name: '保证金', unitPrice: 20000, quantity: 1, note: '可退' },
+                { name: '装修费', unitPrice: 690, quantity: 150, note: '690元/平，不含门窗' },
+                { name: '门窗', unitPrice: 750, quantity: values.windowArea, note: '750元/平，门窗合规可以不换' },
+                { name: '收银台', unitPrice: 5000, quantity: 1, note: '收银台单独收费5000元' },
+                { name: '开业物料', unitPrice: 3000, quantity: 1, note: '3000块钱，开业筹建物料等' },
+                { name: '招牌', unitPrice: 1000, quantity: values.signArea, note: '750-1300元/平，越大越便宜，有钢架会便宜' },
+                { name: '空调', unitPrice: 9000, quantity: 2, note: '9000元/台，一般都是两台' },
+                { name: '卧式柜', unitPrice: 11000, quantity: 1, note: '雪糕柜，冻品，标配4台（总计11000元）' },
+                { name: '立式柜', unitPrice: 11000, quantity: 1, note: '一台风幕柜，一台饮料柜（总计11000元）' },
+                { name: '货架', unitPrice: 70000, quantity: 1, note: '150平≈6万元，180平≈7万元' },
+                { name: '监控', unitPrice: 10000, quantity: 1, note: '1万块，差距不大' },
+                { 
+                    name: '首批货款', 
+                    unitPrice: values.businessArea >= 139 && values.businessArea <= 160 ? 350000 : 
+                              values.businessArea > 161 && values.businessArea <= 190 ? 400000 : 350000, 
+                    quantity: 1, 
+                    note: '150平≈35万元，180平≈40万元，包含首批和首补' 
+                },
+                { name: '流动杂费', unitPrice: 20000, quantity: 1, note: '一般2万，打点等杂费，因店而异' }
+            ];
+
+            // 计算装修货款
+            const decorationCost = costItems.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
+
+            // 更新成本明细表
+            updateCostBreakdown(costItems);
+
+            // 计算总投资额
+            const totalInvestment = decorationCost + values.yearlyRent + values.transferFee + values.benefitFee + values.bribeFee + values.renovationFee;
+
+            // 计算月租金
+            const monthlyRent = values.yearlyRent / 12;
+
+            // 计算店员数
+            const staffCount = values.expectedRevenue / 80000;
+
+            // 计算员工成本
+            const staffCost = staffCount * 3500 + 2000;
+
+            // 计算水电杂费
+            const utilities = 5000;
+
+            // 计算运费
+            const shippingCost = (values.expectedRevenue - (values.expectedRevenue * 0.19)) * 0.01;
+
+            // 计算损耗
+            const wastage = 2000;
+
+            // 计算月运营成本
+            const monthlyOperatingCost = monthlyRent + staffCost + utilities + shippingCost + wastage;
+
+            // 计算月毛利
+            const monthlyGrossProfit = values.expectedRevenue * 0.19;
+
+            // 计算月净利
+            const monthlyNetProfit = monthlyGrossProfit - monthlyOperatingCost;
+
+            // 计算年净利
+            const yearlyNetProfit = monthlyNetProfit * 12;
+
+            // 计算回本周期
+            const paybackPeriod = totalInvestment / yearlyNetProfit;
+
+            // 计算租售比
+            const rentSalesRatio = (values.yearlyRent / values.expectedRevenue) * 100;
+
+            // 推荐指数
+            let recommendation;
+            if (paybackPeriod >= 5) {
+                recommendation = "不能干";
+            } else if (paybackPeriod >= 4 && paybackPeriod < 5) {
+                recommendation = "能干";
+            } else {
+                recommendation = "冲吧兄弟";
+            }
+
+            // 更新显示
+            document.getElementById('displayRevenue').textContent = (values.expectedRevenue / 10000).toFixed(1) + '万元';
+            document.getElementById('totalInvestment').textContent = '¥' + totalInvestment.toLocaleString();
+            document.getElementById('rentSalesRatio').textContent = rentSalesRatio.toFixed(1) + '%';
+            document.getElementById('monthlyOperatingCost').textContent = '¥' + monthlyOperatingCost.toLocaleString();
+            document.getElementById('monthlyGrossProfit').textContent = '¥' + monthlyGrossProfit.toLocaleString();
+            document.getElementById('monthlyNetProfit').textContent = '¥' + monthlyNetProfit.toLocaleString();
+            document.getElementById('yearlyNetProfit').textContent = '¥' + yearlyNetProfit.toLocaleString();
+            document.getElementById('paybackPeriod').textContent = paybackPeriod.toFixed(1) + '年';
+            document.getElementById('recommendation').textContent = recommendation;
+        }
+
+        // 更新成本明细表
+        function updateCostBreakdown(costItems) {
+            const tbody = document.getElementById('costBreakdown');
+            const totalElement = document.getElementById('totalCostBreakdown');
+            
+            tbody.innerHTML = '';
+            let total = 0;
+
+            costItems.forEach(item => {
+                const itemTotal = item.unitPrice * item.quantity;
+                total += itemTotal;
+
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700';
+                row.innerHTML = `
+                    <td class="py-3 px-4 text-gray-900 dark:text-white">${item.name}</td>
+                    <td class="py-3 px-4 text-right text-gray-600 dark:text-gray-300">¥${item.unitPrice.toLocaleString()}</td>
+                    <td class="py-3 px-4 text-right text-gray-600 dark:text-gray-300">${item.quantity}</td>
+                    <td class="py-3 px-4 text-right text-gray-900 dark:text-white font-medium">¥${itemTotal.toLocaleString()}</td>
+                    <td class="py-3 px-4 text-gray-600 dark:text-gray-300 text-sm">${item.note}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            totalElement.textContent = '¥' + total.toLocaleString();
+        }
+
+        // 为所有输入添加事件监听器
+        for (const input of Object.values(inputs)) {
+            input.addEventListener('input', calculate);
+        }
+
+        // 初始计算
+        calculate();
+    </script>
+
+
+</body></html>
